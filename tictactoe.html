@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tic Tac Toe</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:50px}
+.board{display:grid;grid-template-columns:repeat(3,100px);width:300px;margin:auto}
+.cell{width:100px;height:100px;border:2px solid black;
+font-size:40px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+button{margin-top:20px;padding:10px 20px}
+</style>
+</head>
+
+<body>
+
+<h2>Tic Tac Toe</h2>
+
+<div class="board">
+<div class="cell" onclick="play(0)"></div>
+<div class="cell" onclick="play(1)"></div>
+<div class="cell" onclick="play(2)"></div>
+<div class="cell" onclick="play(3)"></div>
+<div class="cell" onclick="play(4)"></div>
+<div class="cell" onclick="play(5)"></div>
+<div class="cell" onclick="play(6)"></div>
+<div class="cell" onclick="play(7)"></div>
+<div class="cell" onclick="play(8)"></div>
+</div>
+
+<h3 id="status">Player X Turn</h3>
+
+<button onclick="reset()">Restart</button>
+
+<script>
+
+let board=["","","","","","","","",""];
+let player="X";
+
+const win=[
+[0,1,2],[3,4,5],[6,7,8],
+[0,3,6],[1,4,7],[2,5,8],
+[0,4,8],[2,4,6]
+];
+
+function play(i){
+ if(board[i]==""){
+  board[i]=player;
+  document.getElementsByClassName("cell")[i].innerHTML=player;
+
+  if(checkWin()){
+   document.getElementById("status").innerHTML="Player "+player+" Wins!";
+   return;
+  }
+
+  player = player=="X" ? "O" : "X";
+  document.getElementById("status").innerHTML="Player "+player+" Turn";
+ }
+}
+
+function checkWin(){
+ return win.some(c =>
+  board[c[0]] && board[c[0]]==board[c[1]] && board[c[1]]==board[c[2]]
+ );
+}
+
+function reset(){
+ location.reload();
+}
+
+</script>
+
+</body>
+</html>
